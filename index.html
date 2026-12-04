@@ -1,15 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Chess Board</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock, Paper, Scissors</title>
+  <style>
+    body {
+      background-color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px 16px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
+  <h1>Rock, Paper, Scissors</h1>
+  <button type="button" onclick="play('rock')">Rock</button>
+  <button type="button" onclick="play('paper')">Paper</button>
+  <button type="button" onclick="play('scissors')">Scissors</button>
+  <p id="result" aria-live="polite">Pick a move to start.</p>
+  <script>
+    const choices = ["rock", "paper", "scissors"];
+    const beats = { rock: "scissors", paper: "rock", scissors: "paper" };
 
-    <h1>Chess Board</h1>
+    function play(player) {
+      const randomIndex = Math.floor(Math.random() * choices.length);
+      const computer = choices[randomIndex];
+      let message;
 
-    <div id="board"></div>
+      if (player === computer) {
+        message = "It's a tie!";
+      } else if (beats[player] === computer) {
+        message = "You win!";
+      } else {
+        message = "Computer wins!";
+      }
 
-    <script src="script.js"></script>
+      document.getElementById("result").textContent =
+        `You picked ${player}. Computer picked ${computer}. ${message}`;
+    }
+  </script>
 </body>
+
 </html>
